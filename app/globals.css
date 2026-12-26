@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  /* Backgrounds */
+  --bg-base: #0b0f17;
+  --bg-navy: #101726;
+  --bg-charcoal: #151a24;
+  --bg-charcoal-soft: #1c222e;
+
+  /* Text & hairlines */
+  --text-primary: #e8e6e1;
+  --text-muted: #9aa0aa;
+  --border-rule: #252d3b;
+
+  /* Reusable accents */
+  --accent-gold: #c9a24b;
+  --accent-emerald: #34a87e;
+  --accent-crimson: #c9525e;
+  --accent-violet: #9b7fd4;
+  --accent-slate-blue: #6b88c9;
+  --accent-cyan: #4ab3c4;
+
+  /* Geometry (0-4px max, no shadows) */
+  --radius-sharp: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@theme inline {
+  --color-base: var(--bg-base);
+  --color-navy: var(--bg-navy);
+  --color-charcoal: var(--bg-charcoal);
+  --color-charcoal-soft: var(--bg-charcoal-soft);
+
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-rule: var(--border-rule);
+
+  --color-gold: var(--accent-gold);
+  --color-emerald: var(--accent-emerald);
+  --color-crimson: var(--accent-crimson);
+  --color-violet: var(--accent-violet);
+  --color-slate-blue: var(--accent-slate-blue);
+  --color-cyan: var(--accent-cyan);
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(201, 162, 75, 0.28);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-charcoal);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
