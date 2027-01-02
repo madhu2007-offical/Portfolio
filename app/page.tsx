@@ -1,11 +1,15 @@
-import { Hero } from "@/components/Hero";
-import { WorkSection } from "@/components/WorkSection";
+import { AboutPreviewSection } from "@/components/AboutPreviewSection";
+import { HeroSection } from "@/components/HeroSection";
+import { PortfolioSection } from "@/components/PortfolioSection";
+import { ServicesSection } from "@/components/ServicesSection";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <WorkSection />
+      <HeroSection />
+      <ServicesSection />
+      <AboutPreviewSection />
+      <PortfolioSection />
     </>
   );
 }

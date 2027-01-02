@@ -1,58 +1,50 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import { Dancing_Script, DM_Sans, Syne } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const dancingScript = Dancing_Script({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
+  weight: ["600", "700"],
+  variable: "--font-dancing-script",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${portfolio.profile.brand} — ${portfolio.profile.name}`,
-  description: portfolio.profile.supportingLine,
+  title: "PEREZ — Mark Henry | Product Designer",
+  description:
+    "Personal portfolio of Mark Henry, a product designer based in Germany specializing in UI/UX, mobile apps, Webflow, and brand identity.",
 };
 
 export default function RootLayout({
   children,
-  drawer,
 }: Readonly<{
   children: React.ReactNode;
-  drawer: React.ReactNode;
 }>) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${syne.variable} ${dmSans.variable} ${dancingScript.variable}`}
     >
-      <body className="flex min-h-screen flex-col bg-base font-sans text-primary">
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
+      <body className="flex min-h-screen flex-col bg-surface font-sans text-ink">
         <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <Footer />
-        {drawer}
       </body>
     </html>
   );

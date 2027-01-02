@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProjectCaseFile } from "@/components/ProjectCaseFile";
-import { portfolio } from "@/data/portfolio";
-import { getVisibleProjectBySlug, getVisibleProjects } from "@/lib/projects";
+import { CaseStudyView } from "@/components/CaseStudyView";
+import { siteData } from "@/data/perez";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getVisibleProjects().map((project) => ({
+  return siteData.projects.map((project) => ({
     slug: project.slug,
   }));
 }
@@ -18,42 +17,32 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getVisibleProjectBySlug(slug);
+  const project = siteData.projects.find((item) => item.slug === slug);
 
   if (!project) {
-    return {
-      title: `Not Found — ${portfolio.profile.brand}`,
-    };
+    return { title: "Project Not Found — PEREZ" };
   }
 
-  const title = `${project.title} — ${portfolio.profile.brand}`;
-
   return {
-    title,
+    title: `${project.title} — PEREZ Case Study`,
     description: project.summary,
-    openGraph: {
-      title,
-      description: project.summary,
-      type: "article",
-    },
   };
 }
 
-export default async function ProjectCaseFilePage({
+export default async function CaseStudyPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getVisibleProjectBySlug(slug);
+  const index = siteData.projects.findIndex((item) => item.slug === slug);
 
-  if (!project) {
+  if (index === -1) {
     notFound();
   }
 
-  return (
-    <article className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
-      <ProjectCaseFile project={project} standalone />
-    </article>
-  );
+  const project = siteData.projects[index];
+  const nextProject = siteData.projects[(index + 1) % siteData.projects.length];
+
+  return <CaseStudyView project={project} nextProject={nextProject} />;
 }
